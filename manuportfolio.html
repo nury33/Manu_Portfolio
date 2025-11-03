@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Manifesto - Manu Adhikari</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind to use a professional, deep Indigo color -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#6366F1', // Indigo 500 (Professional, Deep Blue)
+                        'secondary': '#F472B6', // Pink 400 (Accent)
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Use Inter font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom scrollbar for aesthetics */
+        body::-webkit-scrollbar { width: 8px; }
+        body::-webkit-scrollbar-track { background: #111827; /* bg-gray-900 */ }
+        body::-webkit-scrollbar-thumb { background: #6366F1; /* primary color */ border-radius: 4px; }
+        .hero-background {
+            /* Using a deep blue/indigo gradient over an abstract background */
+            background-image: linear-gradient(rgba(17, 24, 39, 0.95), rgba(17, 24, 39, 0.95)), url('https://placehold.co/1000x600/1F2937/FFFFFF?text=SCHEMATIC');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-gray-900/95 backdrop-blur-sm shadow-xl border-b border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Updated Branding -->
+            <a href="#hero" class="text-2xl font-bold text-primary tracking-widest">MANIFESTO</a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#projects" class="text-gray-300 hover:text-primary transition duration-300">Projects</a>
+                <a href="#competencies" class="text-gray-300 hover:text-primary transition duration-300">Competencies</a>
+                <!-- UPDATED ARTSTATION LINK -->
+                <a href="https://www.artstation.com/nury1" target="_blank" class="text-secondary hover:text-primary transition duration-300 font-semibold">ArtStation</a>
+                <a href="#contact" class="text-gray-300 hover:text-primary transition duration-300">Contact</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-gray-300 hover:text-primary focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden pb-4 px-4 border-t border-primary/20">
+            <a href="#projects" class="block py-2 text-gray-300 hover:text-primary transition duration-300" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Projects</a>
+            <a href="#competencies" class="block py-2 text-gray-300 hover:text-primary transition duration-300" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Competencies</a>
+            <!-- UPDATED ARTSTATION LINK (Mobile) -->
+            <a href="https://www.artstation.com/nury1" target="_blank" class="block py-2 text-secondary hover:text-primary transition duration-300 font-semibold" onclick="document.getElementById('mobile-menu').classList.add('hidden')">ArtStation</a>
+            <a href="#contact" class="block py-2 text-gray-300 hover:text-primary transition duration-300" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section - Focus on Vision -->
+        <!-- Added 'relative overflow-hidden' to contain the absolute canvas -->
+        <section id="hero" class="hero-background text-center py-20 md:py-32 lg:py-48 border-b-4 border-primary/50 relative overflow-hidden">
+            
+            <!-- Canvas for particle background effect -->
+            <canvas id="particleCanvas" class="absolute inset-0 z-0"></canvas>
+
+            <!-- Content is wrapped and given z-index to float above canvas -->
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight tracking-tight mb-4 text-white drop-shadow-lg">
+                    Manu Adhikari
+                </h1>
+                <p class="text-2xl md:text-3xl text-primary font-light mb-8 italic">
+                    Game Designer
+                </p>
+                <p class="text-lg text-gray-300 max-w-2xl mx-auto mb-10">
+                    I translate complex vision into executable **Design Systems**. My focus is on intentional mechanics, measurable engagement loops, and collaborative, iterative development processes.
+                </p>
+                <a href="#projects" class="inline-block px-10 py-4 text-lg font-semibold bg-primary text-gray-900 rounded-full shadow-2xl hover:bg-indigo-400 transform hover:scale-105 transition duration-300 ease-in-out">
+                    Review Portfolio
+                </a>
+            </div>
+        </section>
+
+        <!-- Projects Section - Executable Design -->
+        <section id="projects" class="py-16 md:py-24 bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-12 text-white">Executable Design: Featured Projects</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
+
+                    <!-- Project Card 1: Boon and Bane -->
+                    <div class="bg-gray-900 rounded-xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition duration-500 group border-t-4 border-primary/0 hover:border-primary">
+                        <!-- Image Source -->
+                        <img src="https://craftyartideas.com/wp-content/uploads/2025/09/punch-ghost-game.webp" alt="Boon and Bane Game Screenshot - System Concept" class="w-full h-48 object-cover object-center group-hover:opacity-75 transition duration-500">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold mb-2 text-primary">Boon and Bane</h3>
+                            <span class="inline-block mb-4 text-sm font-medium text-secondary bg-secondary/20 px-3 py-1 rounded-full">Concept Design & Vision</span>
+                            <p class="text-gray-400 text-sm">A game jam project where I delivered all **concept design** and high-level documentation. Successfully established the core boon/bane mechanic, ensuring tight loop integration and narrative alignment during rapid prototyping.</p>
+                            <a href="#" class="mt-4 block text-right text-sm text-primary hover:text-indigo-400 font-medium">View Design Summary &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 2: Mochi Kaze -->
+                    <div class="bg-gray-900 rounded-xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition duration-500 group border-t-4 border-primary/0 hover:border-primary">
+                        <!-- Image source -->
+                        <img src="https://img.itch.zone/aW1hZ2UvMzk1MzMwNy8yMzU3MjAxOC5wbmc=/794x1000/sJctBS.png" alt="Mochi Kaze Game Screenshot - Cozy Top Down" class="w-full h-48 object-cover object-center group-hover:opacity-75 transition duration-500">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold mb-2 text-primary">Mochi Kaze</h3>
+                            <span class="inline-block mb-4 text-sm font-medium text-secondary bg-secondary/20 px-3 py-1 rounded-full">Cozy Game Design & Flow</span>
+                            <p class="text-gray-400 text-sm">A cozy top-down project for the BYOG game jam. Focused on **player flow and low-stress engagement**, designing simple, satisfying loops around the 're{make, create, mix}' theme.</p>
+                            <a href="#" class="mt-4 block text-right text-sm text-primary hover:text-indigo-400 font-medium">View Design Summary &rarr;</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- New Professional Competencies Section -->
+        <section id="competencies" class="py-16 md:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-12 text-white">Core Design Competencies</h2>
+                <p class="text-lg text-gray-300 text-center mb-16 max-w-4xl mx-auto">
+                    My abilities extend beyond software; they are rooted in professional methodology, player psychology, and systemic problem-solving.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-left">
+                    
+                    <!-- Competency 1: Systemic Design -->
+                    <div class="bg-gray-800 p-8 rounded-xl shadow-lg border-l-4 border-primary">
+                        <h3 class="text-2xl font-bold text-primary mb-3">Systemic Design & Iteration</h3>
+                        <p class="text-gray-400 mb-4">
+                            Expertise in building and tuning game systems (combat, economy, progression). I prioritize **measurable feedback loops** and use data-driven iteration to achieve balance and sustained engagement.
+                        </p>
+                        <ul class="list-disc list-inside text-gray-400 text-sm space-y-1 ml-4">
+                            <li>Economy Balancing & F2P Loops</li>
+                            <li>Rapid Whiteboxing and Prototyping</li>
+                            <li>Metrics-Based Feature Iteration</li>
+                        </ul>
+                    </div>
+
+                    <!-- Competency 2: Experience Mapping -->
+                    <div class="bg-gray-800 p-8 rounded-xl shadow-lg border-l-4 border-primary">
+                        <h3 class="text-2xl font-bold text-primary mb-3">Experience Mapping & Flow</h3>
+                        <p class="text-gray-400 mb-4">
+                            Designing moment-to-moment player emotion, pacing, and motivation. This includes detailed **Level Flow documentation** and ensuring core mechanics align with the emotional goals of the IP.
+                        </p>
+                        <ul class="list-disc list-inside text-gray-400 text-sm space-y-1 ml-4">
+                            <li>Pacing and Difficulty Curve Management</li>
+                            <li>Player Motivation (MDA Framework)</li>
+                            <li>Narrative and Lore Integration</li>
+                        </ul>
+                    </div>
+
+                    <!-- Competency 3: Technical & Communication -->
+                    <div class="bg-gray-800 p-8 rounded-xl shadow-lg border-l-4 border-primary">
+                        <h3 class="text-2xl font-bold text-primary mb-3">Technical Fluency & Communication</h3>
+                        <p class="text-gray-400 mb-4">
+                            Translating abstract design concepts into clear, executable specifications (GDDs). I bridge the gap between creative vision and technical implementation using scripting and engine knowledge.
+                        </p>
+                        <ul class="list-disc list-inside text-gray-400 text-sm space-y-1 ml-4">
+                            <li>Unity C# & Unreal Blueprint Prototyping</li>
+                            <li>Jira/Trello & Agile Pipeline Management</li>
+                            <li>Comprehensive Design Documentation (GDD)</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Competency 4: Creative Leadership -->
+                    <div class="bg-gray-800 p-8 rounded-xl shadow-lg border-l-4 border-primary">
+                        <h3 class="text-2xl font-bold text-primary mb-3">Creative Vision & Leadership</h3>
+                        <p class="text-gray-400 mb-4">
+                            Driving the creative direction while maintaining scope and feasibility. I excel at cross-functional collaboration and defending the project's core promise to stakeholders.
+                        </p>
+                        <ul class="list-disc list-inside text-gray-400 text-sm space-y-1 ml-4">
+                            <li>Stakeholder Presentation and Alignment</li>
+                            <li>Team Collaboration and Feedback Intake</li>
+                            <li>Maintaining IP/Brand Consistency</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 md:py-24 bg-gray-900 border-t border-primary/20">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-12 text-white">Let's Design Something Great</h2>
+                
+                <!-- Contact Card -->
+                <div class="bg-gray-800 p-8 md:p-12 rounded-xl shadow-2xl border-2 border-primary/50">
+                    <p class="text-lg text-gray-300 mb-6 text-center">
+                        Have a design challenge or a job opportunity? I'm always open to discussing new game projects.
+                    </p>
+                    
+                    <!-- UPDATED ARTSTATION CALLOUT -->
+                    <div class="mb-8 text-center">
+                        <a href="https://www.artstation.com/nury1" target="_blank" class="inline-block px-6 py-2 text-md font-medium bg-secondary text-gray-900 rounded-full shadow-lg hover:bg-pink-300 transition duration-300">
+                            View ArtStation Portfolio &rarr;
+                        </a>
+                    </div>
+                    <!-- End UPDATED ARTSTATION CALLOUT -->
+
+                    <form action="#" method="POST" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-300 mb-1">Name</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-primary focus:border-primary transition duration-200" placeholder="Your Name">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-primary focus:border-primary transition duration-200" placeholder="you@example.com">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-300 mb-1">Message</label>
+                            <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-primary focus:border-primary transition duration-200" placeholder="Tell me about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-primary text-gray-900 font-semibold rounded-lg shadow-xl hover:bg-indigo-400 transform hover:scale-[1.01] transition duration-300">
+                            Send Message
+                        </button>
+                    </form>
+                    
+                    <p class="text-center text-sm text-gray-500 mt-6">
+                        <span class="text-primary mr-1">&bull;</span> Your email will not be shared.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-700 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400 text-sm">
+            <p>&copy; 2025 Manu Adhikari | Game Designer Manifesto</p>
+            <p class="mt-2 space-x-4">
+                <a href="https://www.artstation.com/nury1" target="_blank" class="hover:text-primary transition duration-300">ArtStation</a>
+                <span>&bull;</span>
+                <a href="#" class="hover:text-primary transition duration-300">LinkedIn</a>
+                <span>&bull;</span>
+                Built with <span class="text-red-500">&hearts;</span> and Tailwind CSS
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Toggle and Particle Effect -->
+    <script>
+        // --- Mobile Menu Toggle ---
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // --- Contact Form Handler ---
+        document.querySelector('#contact form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const form = e.target;
+            const name = form.name.value;
+            
+            const contactCard = form.closest('div');
+            contactCard.innerHTML = `
+                <div class="flex flex-col items-center justify-center h-full py-16">
+                    <svg class="w-16 h-16 text-primary mb-4" fill="none" stroke="currentColor" viewBox="0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <h3 class="text-3xl font-bold text-white mb-2">Message Sent!</h3>
+                    <p class="text-lg text-gray-400 text-center">Thank you, ${name}. I'll get back to you soon.</p>
+                </div>
+            `;
+        });
+
+        // --- Particle Effect Script ---
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const numParticles = 80;
+
+        function resizeCanvas() {
+            const hero = document.getElementById('hero');
+            canvas.width = hero.offsetWidth;
+            canvas.height = hero.offsetHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5 + 0.5; // Small size for stars
+                this.alpha = Math.random(); // Initial random transparency
+                this.speed = Math.random() * 0.005 + 0.001; // Slow, subtle movement
+                this.direction = Math.random() * Math.PI * 2; // Random direction
+                this.twinkleRate = Math.random() * 0.02 + 0.005; // Rate of alpha change
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            update() {
+                // Subtle movement
+                this.x += Math.cos(this.direction) * this.speed * 5;
+                this.y += Math.sin(this.direction) * this.speed * 5;
+
+                // Twinkle effect: change alpha over time
+                this.alpha += Math.sin(Date.now() * this.twinkleRate) * 0.005;
+
+                // Keep alpha between 0.1 and 0.8
+                if (this.alpha > 0.8) this.alpha = 0.8;
+                if (this.alpha < 0.1) this.alpha = 0.1;
+
+                // Reset particles that go off screen
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                }
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < numParticles; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            // Clear canvas with a transparent layer to create a trailing effect
+            ctx.fillStyle = 'rgba(17, 24, 39, 0.2)'; // Faint trail of the dark background
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        // Initialize and start animation on load and resize
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            initParticles();
+            animateParticles();
+        });
+
+        window.addEventListener('resize', () => {
+            // Debounce resize for performance
+            clearTimeout(window.resizeTimeout);
+            window.resizeTimeout = setTimeout(() => {
+                resizeCanvas();
+                // Re-initialize particles to fit the new dimensions
+                initParticles(); 
+            }, 100);
+        });
+    </script>
+</body>
+</html>
